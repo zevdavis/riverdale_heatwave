@@ -35,3 +35,11 @@ Using Claude to create a guideline for data checks.
 3. Create new table with DATE column and no YEAR and DOY columns
 4. Extract YEAR and MONTH from DATE
 5. Find average temperature and dew point per month
+
+## 12/22/26
+
+SQL (continued)
+
+1. Summer averages and ranges
+2. Hottest days per month and per year
+3. Creating theoretical temperature states with counts
