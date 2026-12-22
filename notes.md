@@ -29,3 +29,9 @@ Dates: 01/01/1981 through 09/23/26 in LST
 Loading up dataset in Postgres (SQL)
 
 Using Claude to create a guideline for data checks.
+
+1. Null values: none
+2. Convert YEAR and DOY into DATE
+3. Create new table with DATE column and no YEAR and DOY columns
+4. Extract YEAR and MONTH from DATE
+5. Find average temperature and dew point per month
