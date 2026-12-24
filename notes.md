@@ -43,3 +43,20 @@ SQL (continued)
 1. Summer averages and ranges
 2. Hottest days per month and per year
 3. Creating theoretical temperature states with counts
+
+## 12/23/26
+
+Heatwave Indicator: https://www.weather.gov/okx/extremeheat?googsrc=ai-uk 
+
+SQL (continued)
+
+1. Average temperature per month (across all years)
+2. Average max temperature per month (across all years)
+3. All days where max temperature is above 90 degrees F
+4. Understanding LAG function to use for identifying when heatwaves occur
+
+## 12/24/26
+
+SQL (continued)
+
+1. Figuring out all heatwaves in the dataset
