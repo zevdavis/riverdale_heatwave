@@ -128,4 +128,75 @@ SELECT
 	SUM(CASE WHEN "T2M" >= 30 THEN 1 ELSE 0 END) AS "STATE_8"
 FROM nasa_dataset_2;
 
--- Potential temperature states
+-- Potential temperature states (theoretical)
+
+SELECT "MONTH", AVG("T2M") AS "AVG_T2M"
+FROM nasa_dataset_2
+GROUP BY "MONTH"
+ORDER BY "MONTH" ASC;
+
+-- Average temperature per month (across all years)
+
+SELECT "MONTH", AVG("T2M_MAX") AS "AVG_MAX_T2M"
+FROM nasa_dataset_2
+GROUP BY "MONTH"
+ORDER BY "MONTH" ASC;
+
+-- Average max temperature per month (across all years)
+
+SELECT "DATE", "T2M", "T2M_MAX"
+FROM nasa_dataset_2
+WHERE "T2M_MAX" >= 32.222;
+
+-- All days where temperature reach above 90 degrees F (where a heatwave is 3 or more consecutive days with temperatures of at least 90 degrees; 32.222 since all temps are in 2 decimal places)
+
+SELECT "DATE", "T2M", "T2M_MAX",
+CASE
+	WHEN "T2M_MAX" >= 32.222 THEN 1
+	ELSE 0
+	END AS "PTNL_HEATWAVE"
+FROM nasa_dataset_2;
+
+-- PTNL_HEATWAVE = 1 when "T2M_MAX" is above 90 degrees F
+
+WITH TEMP_LAG AS (
+SELECT "DATE" AS "DATE_1", "T2M_MAX" AS "T2M_MAX_DAY_1", "T2M" AS "T2M_DAY_1",
+LEAD("T2M_MAX") OVER (ORDER BY "DATE") AS "T2M_MAX_DAY_2",
+LEAD("T2M_MAX", 2) OVER (ORDER BY "DATE") AS "T2M_MAX_DAY_3",
+LEAD("T2M") OVER (ORDER BY "DATE") AS "T2M_DAY_2",
+LEAD("T2M", 2) OVER (ORDER BY "DATE") AS "T2M_DAY_3",
+LEAD("DATE") OVER (ORDER BY "DATE") AS "DATE_2",
+LEAD("DATE", 2) OVER (ORDER BY "DATE") AS "DATE_3"
+FROM nasa_dataset_2)
+SELECT ROW_NUMBER() OVER (ORDER BY "DATE_1") AS "INDEX", "DATE_1", "DATE_2", "DATE_3", "T2M_MAX_DAY_1", "T2M_MAX_DAY_2", "T2M_MAX_DAY_3", "T2M_DAY_1", "T2M_DAY_2", "T2M_DAY_3"
+FROM TEMP_LAG
+WHERE "T2M_MAX_DAY_1" >= 32.222 AND "T2M_MAX_DAY_2" >= 32.222 AND "T2M_MAX_DAY_3" >= 32.222
+AND "DATE_2" - "DATE_1" = 1 AND "DATE_3" - "DATE_1" = 2;
+
+-- Heatwave Identifier
+
+ALTER TABLE nasa_dataset_2
+ADD "HOT" INT;
+
+UPDATE nasa_dataset_2
+SET "HOT" = CASE
+	WHEN "T2M_MAX" >= 32.222 THEN 1
+	ELSE 0
+END;
+
+ALTER TABLE nasa_dataset_2
+RENAME COLUMN "HEATWAVE_BEGINS" TO "HOT_BEGINS";
+
+SELECT *
+FROM nasa_dataset_2;
+
+WITH TEMP_LAG AS (
+SELECT "DATE", "T2M_MAX",
+LAG("T2M_MAX") OVER (ORDER BY "DATE") AS "PREV_T2M_MAX"
+FROM nasa_dataset_2)
+UPDATE nasa_dataset_2
+SET "HOT_BEGINS" = CASE
+	WHEN "T2M_MAX" >= 32.222 AND LAG("T2M_MAX") OVER (ORDER BY "DATE") < 32.222 THEN 1
+	ELSE 0
+END;
+	
