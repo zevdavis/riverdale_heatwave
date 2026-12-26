@@ -60,3 +60,7 @@ SQL (continued)
 SQL (continued)
 
 1. Figuring out all heatwaves in the dataset
+
+## 12/26/26
+
+Consider next steps of project
