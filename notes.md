@@ -64,3 +64,8 @@ SQL (continued)
 ## 12/26/26
 
 Consider next steps of project
+
+1. Determined temperature states based off potential heatwave day temperature, freezing temperature, Q1, Q2 (median), and Q3
+2. Assigning each date a temperature state
+3. Transition from one day's state to the next day
+4. All state pairs
