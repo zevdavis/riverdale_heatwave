@@ -69,3 +69,11 @@ Consider next steps of project
 2. Assigning each date a temperature state
 3. Transition from one day's state to the next day
 4. All state pairs
+
+## 12/28/26
+
+SQL (continued)
+
+1. Edited tables from last session to include IDs for each temperature state
+2. Found counts for each pair of temperature states (day 1 to day 2)
+3. Concluded there were 16701 total pairs, one off from the total amount of rows since the last pair contained a null value in day 2
