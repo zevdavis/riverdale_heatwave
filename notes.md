@@ -87,3 +87,4 @@ Working in Python
 
 Python (continued)
 
+1. Calculated the steady state and eigenvalues of the transition matrix
