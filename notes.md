@@ -77,3 +77,13 @@ SQL (continued)
 1. Edited tables from last session to include IDs for each temperature state
 2. Found counts for each pair of temperature states (day 1 to day 2)
 3. Concluded there were 16701 total pairs, one off from the total amount of rows since the last pair contained a null value in day 2
+
+Working in Python
+
+1. Created a df using the dataset containing the count of all state pairs
+2. Took the states and created a transition matrix where the rows represent day 1 and the columns represent day 2
+
+## 12/29/26
+
+Python (continued)
+
