@@ -87,4 +87,14 @@ Working in Python
 
 Python (continued)
 
-1. Calculated the steady state and eigenvalues of the transition matrix
+1. Calculated the steady state and eigenvalues/eigenvectors of the transition matrix
+
+## 12/31/26
+
+Python (continued)
+
+1. Created a state vector that assumed there was a 100% probability the max temperature would be 90 degrees F or hotter
+2. Multiplied the state vector to the transition matrix to understand the Markov Chain
+3. Created a table that shows how the Markov Chain behaves
+
+ 
