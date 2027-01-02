@@ -97,4 +97,16 @@ Python (continued)
 2. Multiplied the state vector to the transition matrix to understand the Markov Chain
 3. Created a table that shows how the Markov Chain behaves
 
- 
+ ## 1/1/27
+
+ Python (continued)
+
+ 1. Imported dataset with all heatwaves (including 1 or 2 days even though technically it's not a heatwave)
+ 2. Found counts for duration of all heatwaves
+
+## 1/2/27
+
+Python (continued)
+
+1. Found the probabilities of all heatwave durations (one day, two days, three days, etc)
+2. Noticed as a heatwave's duration increased, the likelihood it would continue would increase, but the transition matrix assumes the likelihood remains the same (meaning the transition matrix and Markov chain are reduced models)
